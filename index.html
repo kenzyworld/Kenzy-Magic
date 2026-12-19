@@ -22,310 +22,116 @@
       --font-sans: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font-sans);
-      background: var(--burgundy-deep);
-      color: var(--ink);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    #fx-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 200;
-    }
+    body { font-family: var(--font-sans); background: var(--burgundy-deep); color: var(--ink); min-height: 100vh; overflow-x: hidden; }
+    #fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 200; }
 
     .velvet-screen {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 20px;
-      text-align: center;
-      background:
-        radial-gradient(circle at 50% 18%, rgba(130, 28, 48, 0.45), transparent 60%),
-        linear-gradient(175deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 28px 20px; text-align: center;
+      background: radial-gradient(circle at 50% 18%, rgba(130, 28, 48, 0.45), transparent 60%), linear-gradient(175deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
       color: var(--gold-light);
     }
-
     .velvet-screen.hidden { display: none; }
 
     .crest-box {
-      width: 96px;
-      height: 68px;
-      border: 1.5px solid var(--gold);
-      border-radius: 8px;
-      position: relative;
-      margin: 0 auto 18px;
-      background: rgba(212, 175, 55, 0.08);
+      width: 96px; height: 68px; border: 1.5px solid var(--gold); border-radius: 8px;
+      position: relative; margin: 0 auto 18px; background: rgba(212, 175, 55, 0.08);
       box-shadow: 0 0 28px rgba(212, 175, 55, 0.18);
     }
-    .crest-box::before,
-    .crest-box::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      width: 50%;
-      height: 100%;
-      border-bottom: 1.5px solid var(--gold);
-    }
+    .crest-box::before, .crest-box::after { content: ''; position: absolute; top: 0; width: 50%; height: 100%; border-bottom: 1.5px solid var(--gold); }
     .crest-box::before { left: 0; transform: skewY(28deg); transform-origin: top left; }
     .crest-box::after { right: 0; transform: skewY(-28deg); transform-origin: top right; }
 
     .script-heading {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(2.1rem, 8.5vw, 3rem);
-      color: var(--gold-light);
-      line-height: 1.2;
-      text-shadow: 0 2px 18px rgba(212, 175, 55, 0.35);
-      margin-bottom: 8px;
+      font-family: var(--font-serif); font-style: italic; font-size: clamp(2.1rem, 8.5vw, 3rem);
+      color: var(--gold-light); line-height: 1.2; text-shadow: 0 2px 18px rgba(212, 175, 55, 0.35); margin-bottom: 8px;
     }
-
-    .velvet-kicker {
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(243, 223, 154, 0.78);
-      margin-bottom: 14px;
-    }
-
-    .velvet-ar-sub {
-      font-size: 1rem;
-      color: var(--cream);
-      max-width: 360px;
-      line-height: 1.75;
-      margin: 0 auto 22px;
-    }
+    .velvet-kicker { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 223, 154, 0.78); margin-bottom: 14px; }
+    .velvet-ar-sub { font-size: 1rem; color: var(--cream); max-width: 360px; line-height: 1.75; margin: 0 auto 22px; }
 
     .pass-input {
-      width: 100%;
-      max-width: 310px;
-      padding: 13px 18px;
-      border-radius: var(--radius-pill);
-      border: 1.2px solid rgba(212, 175, 55, 0.65);
-      background: rgba(29, 5, 10, 0.75);
-      color: var(--gold-light);
-      font-family: inherit;
-      font-size: 0.98rem;
-      text-align: center;
-      outline: none;
-      margin-bottom: 12px;
+      width: 100%; max-width: 310px; padding: 13px 18px; border-radius: var(--radius-pill);
+      border: 1.2px solid rgba(212, 175, 55, 0.65); background: rgba(29, 5, 10, 0.75);
+      color: var(--gold-light); font-family: inherit; font-size: 0.98rem; text-align: center; outline: none; margin-bottom: 12px;
     }
     .pass-input::placeholder { color: rgba(243, 223, 154, 0.45); }
     .pass-input:focus { border-color: var(--gold-light); box-shadow: 0 0 16px rgba(212, 175, 55, 0.35); }
 
     .btn-gold-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 34px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--gold-light);
-      background: linear-gradient(135deg, #5A1624, #3A0D16);
-      color: var(--gold-light);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
-      transition: transform 0.2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 34px;
+      border-radius: var(--radius-pill); border: 1px solid var(--gold-light);
+      background: linear-gradient(135deg, #5A1624, #3A0D16); color: var(--gold-light);
+      font-family: inherit; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.08em; cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4); transition: transform 0.2s ease;
     }
     .btn-gold-pill:active { transform: scale(0.96); }
-
-    .gate-msg {
-      min-height: 22px;
-      font-size: 0.82rem;
-      color: #FFB4C2;
-      margin-bottom: 8px;
-    }
+    .gate-msg { min-height: 22px; font-size: 0.82rem; color: #FFB4C2; margin-bottom: 8px; }
 
     .env-visual {
-      width: 220px;
-      height: 146px;
-      border-radius: 16px;
-      background: linear-gradient(160deg, #6A1B2B, #3A0D16);
-      border: 1.5px solid rgba(212, 175, 55, 0.65);
-      position: relative;
-      margin: 18px auto 24px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 220px; height: 146px; border-radius: 16px; background: linear-gradient(160deg, #6A1B2B, #3A0D16);
+      border: 1.5px solid rgba(212, 175, 55, 0.65); position: relative; margin: 18px auto 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .env-visual::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 78px;
-      background: linear-gradient(180deg, #7C2235, #4E121E);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-top-left-radius: 16px;
-      border-top-right-radius: 16px;
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 78px;
+      background: linear-gradient(180deg, #7C2235, #4E121E); clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 16px; border-top-right-radius: 16px;
     }
     .wax-heart {
-      position: relative;
-      z-index: 2;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
+      position: relative; z-index: 2; width: 52px; height: 52px; border-radius: 50%;
       background: radial-gradient(circle at 32% 28%, #FFF0B8, var(--gold) 62%, #9A7219);
-      color: var(--burgundy);
-      font-size: 1.45rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      margin-top: 26px;
+      color: var(--burgundy); font-size: 1.45rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); margin-top: 26px;
     }
 
     .main-view { display: none; padding: 18px 12px 72px; }
     .main-view.active { display: block; }
-
     .lace-frame {
-      max-width: 540px;
-      margin: 0 auto;
-      background: var(--cream);
-      border-radius: 26px;
-      padding: 24px 16px 32px;
-      position: relative;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      border: 6px solid var(--burgundy);
-      outline: 2px dashed var(--gold);
-      outline-offset: -11px;
+      max-width: 540px; margin: 0 auto; background: var(--cream); border-radius: 26px;
+      padding: 24px 16px 32px; position: relative; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 6px solid var(--burgundy); outline: 2px dashed var(--gold); outline-offset: -11px;
     }
 
-    .demo-pill { display: none !important; }
-
     .top-mini-nav {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid rgba(58, 13, 22, 0.16);
-      scrollbar-width: none;
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 18px;
+      border-bottom: 1px solid rgba(58, 13, 22, 0.16); scrollbar-width: none;
     }
     .top-mini-nav::-webkit-scrollbar { display: none; }
     .mini-link {
-      text-decoration: none;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--burgundy);
-      background: #fff;
-      border: 1px solid rgba(58, 13, 22, 0.22);
-      padding: 5px 11px;
-      border-radius: var(--radius-pill);
-      white-space: nowrap;
+      text-decoration: none; font-size: 0.72rem; font-weight: 700; color: var(--burgundy);
+      background: #fff; border: 1px solid rgba(58, 13, 22, 0.22); padding: 5px 11px; border-radius: var(--radius-pill); white-space: nowrap;
     }
 
-    .section-block {
-      margin-top: 26px;
-      scroll-margin-top: 70px;
-    }
+    .section-block { margin-top: 26px; scroll-margin-top: 70px; }
+    .sec-ar-head { text-align: center; margin-bottom: 12px; }
+    .sec-ar-title { font-size: 1.28rem; font-weight: 800; color: var(--burgundy); }
+    .sec-ar-sub { font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
 
-    .sec-ar-head {
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    .sec-ar-title {
-      font-size: 1.28rem;
-      font-weight: 800;
-      color: var(--burgundy);
-    }
-    .sec-ar-sub {
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .counters-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .cnt-box {
-      background: var(--cream-card);
-      border: 1px solid rgba(58, 13, 22, 0.18);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-    .cnt-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--burgundy);
-      margin-bottom: 8px;
-    }
-    .cnt-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      text-align: center;
-    }
-    .cnt-cell {
-      background: var(--cream);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 12px;
-      padding: 7px 2px;
-    }
+    .counters-wrap { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .cnt-box { background: var(--cream-card); border: 1px solid rgba(58, 13, 22, 0.18); border-radius: var(--radius-md); padding: 12px; }
+    .cnt-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; font-weight: 800; color: var(--burgundy); margin-bottom: 8px; }
+    .cnt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+    .cnt-cell { background: var(--cream); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; padding: 7px 2px; }
     .cnt-val { font-size: 1.08rem; font-weight: 800; color: var(--burgundy); }
     .cnt-lbl { font-size: 0.65rem; color: var(--ink-muted); }
     .btn-mini {
-      background: #fff;
-      color: var(--burgundy);
-      border: 1px solid var(--burgundy);
-      border-radius: var(--radius-pill);
-      padding: 6px 14px;
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
+      background: #fff; color: var(--burgundy); border: 1px solid var(--burgundy); border-radius: var(--radius-pill);
+      padding: 6px 14px; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer;
     }
 
     .letter-card {
-      background: var(--cream-card);
-      border: 1.5px solid rgba(212, 175, 55, 0.55);
-      border-radius: var(--radius-md);
-      padding: 20px 16px;
-      line-height: 1.98;
-      font-size: 0.93rem;
-      color: var(--ink);
-      box-shadow: 0 8px 20px rgba(58, 13, 22, 0.06);
+      background: var(--cream-card); border: 1.5px solid rgba(212, 175, 55, 0.55); border-radius: var(--radius-md);
+      padding: 20px 16px; line-height: 1.98; font-size: 0.93rem; color: var(--ink); box-shadow: 0 8px 20px rgba(58, 13, 22, 0.06);
     }
     .letter-card p { margin-bottom: 12px; }
 
     .tl-stack { display: flex; flex-direction: column; gap: 10px; }
     .tl-card {
-      background: var(--cream-card);
-      border-right: 4px solid var(--burgundy);
-      border-top: 1px solid rgba(58, 13, 22, 0.14);
-      border-bottom: 1px solid rgba(58, 13, 22, 0.14);
-      border-left: 1px solid rgba(58, 13, 22, 0.14);
-      border-radius: 14px;
-      padding: 13px 14px;
+      background: var(--cream-card); border-right: 4px solid var(--burgundy);
+      border-top: 1px solid rgba(58, 13, 22, 0.14); border-bottom: 1px solid rgba(58, 13, 22, 0.14); border-left: 1px solid rgba(58, 13, 22, 0.14);
+      border-radius: 14px; padding: 13px 14px;
     }
     .tl-card.gold-border { border-right-color: var(--gold); }
     .tl-date { font-size: 0.74rem; font-weight: 800; color: #9A7219; }
@@ -334,533 +140,133 @@
 
     .reasons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .flip-card { perspective: 800px; height: 148px; cursor: pointer; }
-    .flip-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.6s ease;
-    }
+    .flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.6s ease; }
     .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
     .flip-front, .flip-back {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 16px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 16px; padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
     }
-    .flip-front {
-      background: #fff;
-      border: 1px solid rgba(58, 13, 22, 0.22);
-    }
+    .flip-front { background: #fff; border: 1px solid rgba(58, 13, 22, 0.22); }
     .flip-back {
-      transform: rotateY(180deg);
-      background: linear-gradient(155deg, #4A111D, #2A070F);
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
-      font-size: 0.79rem;
-      line-height: 1.55;
-      font-weight: 600;
+      transform: rotateY(180deg); background: linear-gradient(155deg, #4A111D, #2A070F);
+      color: var(--gold-light); border: 1px solid var(--gold); font-size: 0.79rem; line-height: 1.55; font-weight: 600;
     }
 
     .openwhen-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .env-card {
-      background: var(--cream-card);
-      border: 1px solid rgba(58, 13, 22, 0.22);
-      border-radius: 16px;
-      padding: 14px 10px;
-      text-align: center;
-      cursor: pointer;
-    }
+    .env-card { background: var(--cream-card); border: 1px solid rgba(58, 13, 22, 0.22); border-radius: 16px; padding: 14px 10px; text-align: center; cursor: pointer; }
 
     .promises-stack { display: flex; flex-direction: column; gap: 8px; }
-    .promise-card {
-      background: var(--cream-card);
-      border: 1px solid rgba(58, 13, 22, 0.16);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
+    .promise-card { background: var(--cream-card); border: 1px solid rgba(58, 13, 22, 0.16); border-radius: 14px; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; }
     .p-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      background: var(--burgundy);
-      color: var(--gold-light);
-      font-size: 0.78rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; background: var(--burgundy);
+      color: var(--gold-light); font-size: 0.78rem; font-weight: 800; display: flex; align-items: center; justify-content: center;
     }
 
-    .gen-card {
-      background: var(--cream-card);
-      border: 1.5px solid rgba(212, 175, 55, 0.55);
-      border-radius: 18px;
-      padding: 18px 14px;
-      text-align: center;
-    }
+    .gen-card { background: var(--cream-card); border: 1.5px solid rgba(212, 175, 55, 0.55); border-radius: 18px; padding: 18px 14px; text-align: center; }
     .heart-btn {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      background: linear-gradient(135deg, var(--burgundy), #6B1A2B);
-      color: var(--gold-light);
-      font-size: 2rem;
-      margin: 8px auto 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 78px; height: 78px; border-radius: 50%; border: 2px solid var(--gold);
+      background: linear-gradient(135deg, var(--burgundy), #6B1A2B); color: var(--gold-light);
+      font-size: 2rem; margin: 8px auto 10px; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .gen-msg {
-      background: #FFF7F5;
-      border: 1px solid rgba(58, 13, 22, 0.16);
-      border-radius: 14px;
-      padding: 12px;
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: var(--burgundy);
+      background: #FFF7F5; border: 1px solid rgba(58, 13, 22, 0.16); border-radius: 14px;
+      padding: 12px; min-height: 68px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--burgundy);
     }
 
     .wishes-stack { display: flex; flex-direction: column; gap: 8px; }
-    .wish-item {
-      background: var(--cream-card);
-      border: 1px solid rgba(58, 13, 22, 0.18);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-    .wish-check {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid var(--burgundy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-    }
-    .wish-item.done .wish-check {
-      background: var(--burgundy);
-      color: var(--gold-light);
-    }
+    .wish-item { background: var(--cream-card); border: 1px solid rgba(58, 13, 22, 0.18); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .wish-check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--burgundy); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
+    .wish-item.done .wish-check { background: var(--burgundy); color: var(--gold-light); }
 
-    /* Chat Box */
-    .chat-card {
-      background: var(--cream-card);
-      border: 1.5px solid rgba(212, 175, 55, 0.55);
-      border-radius: 20px;
-      padding: 14px;
-      box-shadow: 0 10px 24px rgba(58, 13, 22, 0.08);
-    }
+    .chat-card { background: var(--cream-card); border: 1.5px solid rgba(212, 175, 55, 0.55); border-radius: 20px; padding: 14px; box-shadow: 0 10px 24px rgba(58, 13, 22, 0.08); }
     .chat-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      padding: 8px 10px;
-      border-radius: 14px;
-      background: #FBF4F0;
-      border: 1px solid rgba(58, 13, 22, 0.12);
-      font-size: 0.76rem;
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; padding: 8px 10px; border-radius: 14px; background: #FBF4F0; border: 1px solid rgba(58, 13, 22, 0.12); font-size: 0.76rem;
     }
-    .chat-status-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(58, 13, 22, 0.08);
-      color: var(--burgundy);
-      font-weight: 700;
-    }
-    .chat-action-btn {
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(58, 13, 22, 0.22);
-      background: #fff;
-      color: var(--burgundy);
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .sticker-tray {
-      display: none;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px;
-      margin-bottom: 8px;
-      border-radius: 14px;
-      background: #FFF7F5;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-    }
+    .chat-status-pill { padding: 4px 10px; border-radius: 999px; background: rgba(58, 13, 22, 0.08); color: var(--burgundy); font-weight: 700; }
+    .chat-action-btn { padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(58, 13, 22, 0.22); background: #fff; color: var(--burgundy); font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .sticker-tray { display: none; flex-wrap: wrap; gap: 6px; padding: 8px; margin-bottom: 8px; border-radius: 14px; background: #FFF7F5; border: 1px solid rgba(212, 175, 55, 0.45); }
     .sticker-tray.open { display: flex; }
-    .sticker-btn {
-      border: none;
-      background: #fff;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 1.25rem;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(58, 13, 22, 0.08);
-    }
-    .chat-img-preview {
-      max-width: 100%;
-      max-height: 210px;
-      border-radius: 12px;
-      margin-top: 6px;
-      display: block;
-      object-fit: cover;
-    }
-    .chat-sticker-view {
-      font-size: 2.3rem;
-      line-height: 1.2;
-      display: block;
-      margin-top: 2px;
-    }
-    .receipt-tag {
-      font-size: 0.68rem;
-      font-weight: 800;
-      margin-inline-start: 6px;
-    }
+    .sticker-btn { border: none; background: #fff; border-radius: 10px; padding: 6px 10px; font-size: 1.25rem; cursor: pointer; box-shadow: 0 2px 6px rgba(58, 13, 22, 0.08); }
+    .chat-img-preview { max-width: 100%; max-height: 210px; border-radius: 12px; margin-top: 6px; display: block; object-fit: cover; }
+    .chat-sticker-view { font-size: 2.3rem; line-height: 1.2; display: block; margin-top: 2px; }
+    .receipt-tag { font-size: 0.68rem; font-weight: 800; margin-inline-start: 6px; }
     .receipt-read { color: #0b7a55; }
-    .chat-auth-box {
-      background: #FBF4F0;
-      border: 1px dashed rgba(58, 13, 22, 0.28);
-      border-radius: 14px;
-      padding: 10px;
-      margin-bottom: 10px;
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 6px;
-      align-items: center;
-    }
-    @media (max-width: 520px) {
-      .chat-auth-box { grid-template-columns: 1fr; }
-    }
+
     .chat-log {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 270px;
-      overflow-y: auto;
-      padding: 10px;
-      background: #FBF4F0;
-      border-radius: 14px;
-      border: 1px solid rgba(58, 13, 22, 0.12);
-      margin-bottom: 10px;
+      display: flex; flex-direction: column; gap: 8px; max-height: 270px; overflow-y: auto;
+      padding: 10px; background: #FBF4F0; border-radius: 14px; border: 1px solid rgba(58, 13, 22, 0.12); margin-bottom: 10px;
     }
-    .chat-msg {
-      max-width: 84%;
-      padding: 9px 12px;
-      border-radius: 14px;
-      font-size: 0.88rem;
-      line-height: 1.6;
-      word-break: break-word;
-    }
-    .chat-msg.kenzy {
-      align-self: flex-start;
-      background: var(--burgundy);
-      color: var(--cream);
-      border-bottom-right-radius: 4px;
-    }
-    .chat-msg.owner {
-      align-self: flex-end;
-      background: #F3E3B6;
-      color: var(--burgundy);
-      border: 1px solid rgba(212, 175, 55, 0.65);
-      border-bottom-left-radius: 4px;
-    }
-    .chat-meta {
-      font-size: 0.66rem;
-      opacity: 0.78;
-      margin-top: 3px;
-      display: block;
-    }
-    .chat-form {
-      display: flex;
-      gap: 8px;
-    }
+    .chat-msg { max-width: 84%; padding: 9px 12px; border-radius: 14px; font-size: 0.88rem; line-height: 1.6; word-break: break-word; }
+    .chat-msg.kenzy { align-self: flex-start; background: var(--burgundy); color: var(--cream); border-bottom-right-radius: 4px; }
+    .chat-msg.owner { align-self: flex-end; background: #F3E3B6; color: var(--burgundy); border: 1px solid rgba(212, 175, 55, 0.65); border-bottom-left-radius: 4px; }
+    .chat-meta { font-size: 0.66rem; opacity: 0.78; margin-top: 3px; display: block; }
+    .chat-form { display: flex; gap: 8px; }
     .chat-input {
-      flex: 1;
-      padding: 11px 14px;
-      border-radius: var(--radius-pill);
-      border: 1.2px solid rgba(58, 13, 22, 0.28);
-      background: #fff;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.9rem;
-      outline: none;
+      flex: 1; padding: 11px 14px; border-radius: var(--radius-pill); border: 1.2px solid rgba(58, 13, 22, 0.28);
+      background: #fff; color: var(--ink); font-family: inherit; font-size: 0.9rem; outline: none;
     }
     .chat-input:focus { border-color: var(--burgundy); }
-    .chat-send {
-      padding: 0 18px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--gold);
-      background: var(--burgundy);
-      color: var(--gold-light);
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-    .chat-note {
-      font-size: 0.73rem;
-      color: var(--ink-muted);
-      margin-top: 8px;
-      line-height: 1.6;
-    }
+    .chat-send { padding: 0 18px; border-radius: var(--radius-pill); border: 1px solid var(--gold); background: var(--burgundy); color: var(--gold-light); font-family: inherit; font-weight: 800; font-size: 0.86rem; cursor: pointer; }
 
-    .final-seal-btn {
-      width: 100%;
-      padding: 16px;
-      border-radius: 16px;
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-mid));
-      color: var(--gold-light);
-      font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .final-letter-wrap {
-      display: none;
-      margin-top: 12px;
-    }
+    .final-seal-btn { width: 100%; padding: 16px; border-radius: 16px; border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--burgundy), var(--burgundy-mid)); color: var(--gold-light); font-family: inherit; font-size: 0.96rem; font-weight: 800; cursor: pointer; }
+    .final-letter-wrap { display: none; margin-top: 12px; }
     .final-letter-wrap.open { display: block; }
 
-    .secret-cta-wrap {
-      margin-top: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-align: center;
-    }
+    .secret-cta-wrap { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
     .btn-burgundy-pill {
-      width: 100%;
-      padding: 14px 22px;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid var(--gold);
-      background: var(--burgundy);
-      color: var(--gold-light);
-      font-family: var(--font-serif);
-      font-size: 0.98rem;
-      letter-spacing: 0.08em;
-      cursor: pointer;
+      width: 100%; padding: 14px 22px; border-radius: var(--radius-pill); border: 1.5px solid var(--gold);
+      background: var(--burgundy); color: var(--gold-light); font-family: var(--font-serif); font-size: 0.98rem; letter-spacing: 0.08em; cursor: pointer;
       box-shadow: 0 10px 24px rgba(58, 13, 22, 0.28);
     }
 
-    .secret-view {
-      display: none;
-      min-height: 100vh;
-      padding: 36px 18px;
-      background: var(--cream);
-      align-items: center;
-      justify-content: center;
-    }
+    .secret-view { display: none; min-height: 100vh; padding: 36px 18px; background: var(--cream); align-items: center; justify-content: center; }
     .secret-view.active { display: flex; }
-    .secret-card {
-      width: 100%;
-      max-width: 460px;
-      background: #FFFDFB;
-      border: 1.5px solid rgba(212, 175, 55, 0.65);
-      border-radius: 24px;
-      padding: 28px 20px;
-      text-align: center;
-      box-shadow: 0 18px 42px rgba(58, 13, 22, 0.16);
-    }
+    .secret-card { width: 100%; max-width: 460px; background: #FFFDFB; border: 1.5px solid rgba(212, 175, 55, 0.65); border-radius: 24px; padding: 28px 20px; text-align: center; box-shadow: 0 18px 42px rgba(58, 13, 22, 0.16); }
 
-    /* Owner Secret Dashboard View */
-    .owner-view {
-      display: none;
-      min-height: 100vh;
-      padding: 24px 14px 60px;
-      background: linear-gradient(175deg, #1A060B, #0E0407);
-      color: var(--cream);
-    }
+    .owner-view { display: none; min-height: 100vh; padding: 24px 14px 60px; background: linear-gradient(175deg, #1A060B, #0E0407); color: var(--cream); }
     .owner-view.active { display: block; }
-    .owner-wrap {
-      max-width: 640px;
-      margin: 0 auto;
-      background: #FFFDFB;
-      color: var(--ink);
-      border: 2px solid var(--gold);
-      border-radius: 24px;
-      padding: 20px 16px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
-    }
-    .owner-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid rgba(58, 13, 22, 0.14);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-    .owner-kpis {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .kpi-box {
-      background: #FBF4F0;
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      border-radius: 16px;
-      padding: 12px;
-      text-align: center;
-    }
-    .kpi-val { font-size: 1.25rem; font-weight: 800; color: var(--burgundy); }
-    .kpi-lbl { font-size: 0.74rem; color: var(--ink-muted); margin-top: 2px; }
     .section-bars { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
-    .bar-row {
-      background: #FBF4F0;
-      border-radius: 12px;
-      padding: 9px 12px;
-      border: 1px solid rgba(58, 13, 22, 0.12);
-    }
-    .bar-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--burgundy);
-      margin-bottom: 5px;
-    }
-    .bar-track {
-      height: 8px;
-      border-radius: 99px;
-      background: rgba(58, 13, 22, 0.12);
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--burgundy), var(--gold));
-      border-radius: 99px;
-      width: 0%;
-      transition: width 0.35s ease;
-    }
-    .owner-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .owner-cfg {
-      background: #FBF4F0;
-      border: 1px dashed rgba(58, 13, 22, 0.35);
-      border-radius: 16px;
-      padding: 12px;
-      margin-top: 14px;
-      font-size: 0.8rem;
-      line-height: 1.75;
-    }
-    .cfg-input {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(58, 13, 22, 0.3);
-      font-family: monospace;
-      font-size: 0.8rem;
-      margin-top: 6px;
-    }
+    .bar-row { background: #FBF4F0; border-radius: 12px; padding: 9px 12px; border: 1px solid rgba(58, 13, 22, 0.12); }
+    .bar-top { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: var(--burgundy); margin-bottom: 5px; }
+    .bar-track { height: 8px; border-radius: 99px; background: rgba(58, 13, 22, 0.12); overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--burgundy), var(--gold)); border-radius: 99px; width: 0%; transition: width 0.35s ease; }
 
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 150;
-      background: rgba(29, 5, 10, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
+    .modal-bg { position: fixed; inset: 0; z-index: 150; background: rgba(29, 5, 10, 0.65); display: none; align-items: center; justify-content: center; padding: 18px; }
     .modal-bg.open { display: flex; }
-    .modal-box {
-      width: 100%;
-      max-width: 410px;
-      max-height: 82vh;
-      overflow-y: auto;
-      background: var(--cream);
-      border: 2px solid var(--gold);
-      border-radius: 22px;
-      padding: 22px 18px;
-      text-align: center;
-    }
+    .modal-box { width: 100%; max-width: 410px; max-height: 82vh; overflow-y: auto; background: var(--cream); border: 2px solid var(--gold); border-radius: 22px; padding: 22px 18px; text-align: center; }
 
     :root{
-      --burgundy-deep:#10070b;
-      --burgundy:#2a0b16;
-      --burgundy-mid:#531629;
-      --gold:#d8b45a;
-      --gold-light:#f5e6b5;
-      --cream:#f8f1e8;
-      --cream-card:#fffaf2;
-      --ink:#2b1720;
-      --ink-muted:#806b70;
+      --burgundy-deep:#10070b; --burgundy:#2a0b16; --burgundy-mid:#531629;
+      --gold:#d8b45a; --gold-light:#f5e6b5; --cream:#f8f1e8; --cream-card:#fffaf2;
+      --ink:#2b1720; --ink-muted:#806b70;
     }
     body{
-      background:
-        radial-gradient(ellipse at 15% 8%,rgba(216,180,90,.10),transparent 34%),
-        radial-gradient(ellipse at 85% 35%,rgba(117,31,57,.22),transparent 38%),
-        #10070b;
+      background: radial-gradient(ellipse at 15% 8%,rgba(216,180,90,.10),transparent 34%), radial-gradient(ellipse at 85% 35%,rgba(117,31,57,.22),transparent 38%), #10070b;
     }
     .velvet-screen{
-      background:
-        radial-gradient(ellipse at 50% 0%,rgba(216,180,90,.16),transparent 34%),
-        radial-gradient(ellipse at 50% 70%,rgba(117,31,57,.28),transparent 48%),
-        linear-gradient(145deg,#210a13,#0d0609 72%);
+      background: radial-gradient(ellipse at 50% 0%,rgba(216,180,90,.16),transparent 34%), radial-gradient(ellipse at 50% 70%,rgba(117,31,57,.28),transparent 48%), linear-gradient(145deg,#210a13,#0d0609 72%);
     }
     .crest-box{border-radius:50%;width:106px;height:106px;display:grid;place-items:center}
     .crest-box:before{content:"K";position:absolute;inset:0;display:grid;place-items:center;font:italic 4rem Georgia;color:var(--gold);border:0;transform:none}
     .crest-box:after{display:none}
     .script-heading{letter-spacing:.02em;text-shadow:0 8px 34px rgba(216,180,90,.18)}
     .btn-gold-pill{
-      background:linear-gradient(135deg,#f4df9e,#bd9340 55%,#f2d98f);
-      color:#241019;border:1px solid rgba(255,245,210,.7);
-      box-shadow:0 12px 35px rgba(216,180,90,.20);
-      transition:transform .25s,filter .25s;
+      background:linear-gradient(135deg,#f4df9e,#bd9340 55%,#f2d98f); color:#241019;border:1px solid rgba(255,245,210,.7);
+      box-shadow:0 12px 35px rgba(216,180,90,.20); transition:transform .25s,filter .25s;
     }
     .btn-gold-pill:active{transform:scale(.97)}
     .main-view{background:transparent;padding:18px 10px 48px}
     .lace-frame{
-      max-width:980px;margin:0 auto;padding:clamp(14px,3vw,34px);
-      border:1px solid rgba(216,180,90,.35);border-radius:30px;
-      background:linear-gradient(160deg,rgba(255,250,242,.98),rgba(247,235,224,.97));
-      box-shadow:0 28px 90px rgba(0,0,0,.38),inset 0 0 0 6px rgba(216,180,90,.055);
+      max-width:980px;margin:0 auto;padding:clamp(14px,3vw,34px); border:1px solid rgba(216,180,90,.35);border-radius:30px;
+      background:linear-gradient(160deg,rgba(255,250,242,.98),rgba(247,235,224,.97)); box-shadow:0 28px 90px rgba(0,0,0,.38),inset 0 0 0 6px rgba(216,180,90,.055);
     }
     .top-mini-nav{
-      position:sticky;top:8px;z-index:30;
-      display:flex;gap:8px;overflow-x:auto;white-space:nowrap;
-      padding:10px;margin:0 0 24px;border:1px solid rgba(216,180,90,.28);
-      border-radius:18px;background:rgba(255,250,242,.91);
+      position:sticky;top:8px;z-index:30; display:flex;gap:8px;overflow-x:auto;white-space:nowrap;
+      padding:10px;margin:0 0 24px;border:1px solid rgba(216,180,90,.28); border-radius:18px;background:rgba(255,250,242,.91);
       backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(42,11,22,.08);
     }
-    .mini-link{
-      border:1px solid rgba(83,22,41,.12);border-radius:999px;
-      padding:9px 13px;background:#fffaf2;color:#531629;
-      font-size:.78rem;font-weight:800;text-decoration:none;
-    }
+    .mini-link{ border:1px solid rgba(83,22,41,.12);border-radius:999px;padding:9px 13px;background:#fffaf2;color:#531629;font-size:.78rem;font-weight:800;text-decoration:none; }
     .mini-link:hover{background:#531629;color:#f5e6b5}
     .cnt-box{background:linear-gradient(135deg,#2a0b16,#531629)!important;color:#f8eac2!important;border-radius:24px!important}
     .cnt-val{color:#f4d98e!important;text-shadow:0 4px 16px rgba(216,180,90,.22)}
@@ -868,14 +274,9 @@
     button,a,[role="button"]{touch-action:manipulation}
     #fx-canvas{z-index:80}
     .royal-hero{
-      position:relative;overflow:hidden;text-align:center;
-      margin:10px 0 24px;padding:clamp(28px,6vw,62px) 18px;
-      border-radius:26px;color:#f8eac2;
-      background:
-        radial-gradient(circle at 50% 0%,rgba(216,180,90,.20),transparent 48%),
-        linear-gradient(135deg,#180811,#421326 58%,#1b0911);
-      border:1px solid rgba(216,180,90,.48);
-      box-shadow:0 20px 50px rgba(42,11,22,.18);
+      position:relative;overflow:hidden;text-align:center; margin:10px 0 24px;padding:clamp(28px,6vw,62px) 18px;
+      border-radius:26px;color:#f8eac2; background:radial-gradient(circle at 50% 0%,rgba(216,180,90,.20),transparent 48%),linear-gradient(135deg,#180811,#421326 58%,#1b0911);
+      border:1px solid rgba(216,180,90,.48); box-shadow:0 20px 50px rgba(42,11,22,.18);
     }
     .royal-hero:before,.royal-hero:after{content:"✦";position:absolute;color:rgba(245,230,181,.38);font-size:2rem}
     .royal-hero:before{top:18px;right:22px}.royal-hero:after{bottom:16px;left:24px}
@@ -885,27 +286,20 @@
     .royal-divider{width:72px;height:1px;margin:20px auto;background:linear-gradient(90deg,transparent,#d8b45a,transparent)}
     .royal-chip{display:inline-block;margin-top:18px;padding:8px 15px;border:1px solid rgba(245,230,181,.35);border-radius:99px;color:#f5e6b5;font-size:.75rem}
     .star-section{
-      margin:26px 0;padding:25px 18px;border-radius:24px;
-      background:linear-gradient(145deg,#180811,#321020);
-      color:#f5e6b5;border:1px solid rgba(216,180,90,.42);
-      text-align:center;position:relative;overflow:hidden;
+      margin:26px 0;padding:25px 18px;border-radius:24px; background:linear-gradient(145deg,#180811,#321020);
+      color:#f5e6b5;border:1px solid rgba(216,180,90,.42); text-align:center;position:relative;overflow:hidden;
     }
     .star-section h3{font:italic 1.8rem Georgia,serif;color:#f5e6b5;margin-bottom:8px}
     .star-section p{color:#e4d4c3;font-size:.86rem;line-height:1.8}
     .star-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
-    .star-btn{
-      border:1px solid rgba(245,230,181,.42);background:rgba(255,255,255,.07);
-      color:#f5e6b5;border-radius:999px;padding:10px 14px;font:inherit;cursor:pointer
-    }
+    .star-btn{ border:1px solid rgba(245,230,181,.42);background:rgba(255,255,255,.07); color:#f5e6b5;border-radius:999px;padding:10px 14px;font:inherit;cursor:pointer }
     .star-btn:active{transform:scale(.96)}
-    .star-result{min-height:54px;margin:14px auto 0;max-width:520px;padding:13px;
-      border-radius:15px;background:rgba(255,255,255,.07);color:#fff5dc;line-height:1.8}
+    .star-result{min-height:54px;margin:14px auto 0;max-width:520px;padding:13px; border-radius:15px;background:rgba(255,255,255,.07);color:#fff5dc;line-height:1.8}
   </style>
 </head>
 <body>
   <canvas id="fx-canvas"></canvas>
 
-  <!-- 1. PASSWORD GATE SCREEN -->
   <section id="gate-screen" class="velvet-screen">
     <div class="crest-box"></div>
     <div class="velvet-kicker">A LITTLE SOMETHING</div>
@@ -916,7 +310,6 @@
     <button id="unlock-btn" class="btn-gold-pill" type="button">UNLOCK</button>
   </section>
 
-  <!-- 2. ENVELOPE INTRO SCREEN -->
   <section id="envelope-screen" class="velvet-screen hidden">
     <div class="velvet-kicker">FOR MY FAVOURITE PERSON</div>
     <h2 class="script-heading">i made you a little world, just us in it.</h2>
@@ -927,7 +320,6 @@
     <button id="open-it-btn" class="btn-gold-pill" type="button">OPEN IT</button>
   </section>
 
-  <!-- 3. MAIN VIEW -->
   <main id="main-view" class="main-view">
     <div class="lace-frame">
       <nav class="top-mini-nav" aria-label="أقسام الصفحة">
@@ -1078,7 +470,6 @@
         <div id="wishes-stack" class="wishes-stack"></div>
       </section>
 
-      <!-- Live / Synced Chat Section -->
       <section id="sec-chat" class="section-block" data-track-section="الشات">
         <div class="sec-ar-head">
           <h2 class="sec-ar-title">شاتنا السري 💬</h2>
@@ -1086,7 +477,7 @@
         </div>
         <div class="chat-card">
           <div class="chat-toolbar">
-            <span id="chat-sync-status" class="chat-status-pill">جاهز للمزامنة</span>
+            <span id="chat-sync-status" class="chat-status-pill">جاري الاتصال...</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button id="toggle-sticker-btn" class="chat-action-btn" type="button">🧸 ملصقات</button>
               <label class="chat-action-btn" style="cursor:pointer;">
@@ -1112,7 +503,6 @@
             <input id="chat-input" class="chat-input" type="text" placeholder="اكتبي رسالتك هنا يا كوكي..." autocomplete="off" />
             <button class="chat-send" type="submit">إرسال</button>
           </form>
-
         </div>
       </section>
 
@@ -1151,12 +541,10 @@
 
       <div class="secret-cta-wrap">
         <button id="open-secret-btn" class="btn-burgundy-pill" type="button">SECRET MESSAGE</button>
-        
       </div>
     </div>
   </main>
 
-  <!-- 4. SECRET MESSAGE VIEW -->
   <section id="secret-view" class="secret-view">
     <div class="secret-card">
       <div class="velvet-kicker" style="color:#9A7219;">SECRET MESSAGE</div>
@@ -1169,7 +557,6 @@
     </div>
   </section>
 
-  <!-- 5. OWNER SECRET DASHBOARD -->
   <section id="owner-view" class="owner-view" style="background:radial-gradient(circle at top,#3b0b21 0%,#16050c 65%);padding:16px 10px 60px;">
     <div class="wrap" style="max-width:540px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">
       <div class="card" style="background:linear-gradient(180deg,#390c20,#2b0a18);border:1px solid rgba(255,175,205,0.22);border-radius:22px;padding:18px;color:#fff5f8;box-shadow:0 14px 36px rgba(0,0,0,0.45);">
@@ -1177,7 +564,7 @@
           <div style="font-size:1.35rem;font-weight:800;">لوحة المتابعة السرية 👑</div>
           <button id="owner-back-btn" type="button" style="padding:7px 14px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,175,205,0.25);color:#fff5f8;font-size:0.82rem;font-weight:700;cursor:pointer;">◉ معاينة صفحة كنزي</button>
         </div>
-        <div id="owner-sync-badge" style="color:#d4a6b6;font-size:0.84rem;margin-top:6px;line-height:1.6;">متصل لحظياً عبر Realtime Database — أي نشاط أو رسالة من كنزي هتظهر هنا فوراً</div>
+        <div id="owner-sync-badge" style="color:#d4a6b6;font-size:0.84rem;margin-top:6px;line-height:1.6;">متصل لحظياً عبر Firebase Realtime Database — kenzy-magic-default-rtdb</div>
       </div>
 
       <div class="card" style="background:linear-gradient(180deg,#390c20,#2b0a18);border:1px solid rgba(255,175,205,0.22);border-radius:22px;padding:18px;color:#fff5f8;">
@@ -1220,13 +607,13 @@
             <div style="font-weight:700;">حالة كنزي دلوقتي</div>
             <div id="kpi-last" style="color:#d4a6b6;font-size:0.82rem;margin-top:4px;">لم تسجل زيارة نشطة بعد</div>
           </div>
-          <span style="padding:7px 14px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,175,205,0.25);font-size:0.82rem;font-weight:700;">⚪ غير نشطة / خرجت</span>
+          <span style="padding:7px 14px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,175,205,0.25);font-size:0.82rem;font-weight:700;">⚪ متابعة لحظية</span>
         </div>
 
         <div style="background:rgba(0,0,0,0.24);border:1px solid rgba(255,175,205,0.18);border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
           <div>
             <div style="font-weight:700;">نسبة التصفح والوصول لنهاية الصفحة</div>
-            <div style="color:#d4a6b6;font-size:0.82rem;margin-top:4px;">لم تبدأ التمرير بعد</div>
+            <div style="color:#d4a6b6;font-size:0.82rem;margin-top:4px;">أقصى نسبة وصلت لها</div>
           </div>
           <span id="scroll-pct-val" style="padding:7px 14px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,175,205,0.25);font-size:0.82rem;font-weight:700;">0%</span>
         </div>
@@ -1234,7 +621,7 @@
         <div style="background:rgba(0,0,0,0.24);border:1px solid rgba(255,175,205,0.18);border-radius:16px;padding:14px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
             <strong>🔓 سجل محاولات الدخول</strong>
-            <span id="login-attempts-badge" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.08);font-size:0.78rem;">1 محاولة</span>
+            <span id="login-attempts-badge" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.08);font-size:0.78rem;">0 محاولة</span>
           </div>
           <div id="owner-login-log" style="background:rgba(0,0,0,0.28);border:1px solid rgba(255,175,205,0.16);border-radius:14px;padding:12px;max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
         </div>
@@ -1269,12 +656,9 @@
         <strong style="display:block;margin-bottom:8px;">توزيع الوقت على الأقسام:</strong>
         <div id="section-bars" class="section-bars"></div>
       </div>
-
-
     </div>
   </section>
 
-  <!-- Open When Modal -->
   <div id="modal-bg" class="modal-bg" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div id="m-emoji" style="font-size:2.2rem;">💌</div>
@@ -1284,24 +668,19 @@
     </div>
   </div>
 
-  <!-- Owner Auth Modal -->
-  <div id="owner-auth-bg" class="modal-bg" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div style="font-size:1.8rem;">🔐</div>
-      <h3 style="font-size:1.1rem;font-weight:800;color:var(--burgundy);margin:6px 0;">دخول اللوحة السرية</h3>
-      <p style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:10px;">اكتب رمز الأدمن (الافتراضي: <strong>1010</strong>)</p>
-      <input id="owner-pass-input" class="pass-input" type="password" placeholder="رمز الأدمن" style="color:var(--burgundy);background:#fff;border-color:var(--burgundy);" />
-      <div id="owner-auth-msg" class="gate-msg" style="color:#8b1e34;"></div>
-      <div style="display:flex;gap:8px;justify-content:center;">
-        <button id="owner-auth-submit" class="btn-burgundy-pill" type="button" style="width:auto;padding:10px 22px;">دخول</button>
-        <button id="owner-auth-cancel" class="btn-mini" type="button">إلغاء</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const OWNER_PASS = '1010';
     const STORAGE_KEY = 'kenzy_2027_tracker_v12_standalone';
+
+    const CLOUD_CHAT_CONFIG = {
+      provider: 'firebase',
+      roomId: 'kenzy-only-room-2027',
+      supabase: { url: '', anonKey: '', table: 'messages', bucket: 'chat-media' },
+      firebase: { databaseURL: 'https://kenzy-magic-default-rtdb.firebaseio.com', apiKey: '' }
+    };
+
+    const dbBaseUrl = () => (CLOUD_CHAT_CONFIG.firebase.databaseURL || '').replace(/\/+$/, '');
+    const roomUrl = (subPath) => `${dbBaseUrl()}/rooms/${encodeURIComponent(CLOUD_CHAT_CONFIG.roomId)}/${subPath}.json`;
 
     const defaultState = () => ({
       totalSeconds: 0,
@@ -1343,6 +722,9 @@
     let activeOwnerTab = 'visits';
     let savedWishes = {};
     try { savedWishes = JSON.parse(localStorage.getItem('kenzy_2027_v12_standalone_wishes') || '{}'); } catch (e) {}
+    let isKenzySession = false;
+    let currentVisitIndex = -1;
+    let cloudConnected = false;
 
     function saveLocal() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -1363,7 +745,133 @@
       return `${m}د ${rem}ث`;
     }
 
-    /* Screens */
+    function setSyncBadge(ok, text) {
+      cloudConnected = ok;
+      const badge = document.getElementById('chat-sync-status');
+      if (badge) badge.textContent = text || (ok ? 'Firebase متصل' : 'وضع محلي مؤقت');
+    }
+
+    async function pushMessageToCloud(msg) {
+      if (CLOUD_CHAT_CONFIG.provider !== 'firebase' || !dbBaseUrl()) return;
+      try {
+        const res = await fetch(roomUrl(`messages/${encodeURIComponent(msg.id)}`), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(msg)
+        });
+        setSyncBadge(res.ok, res.ok ? 'Firebase لحظي ⚡' : 'خطأ اتصال');
+      } catch (e) {
+        setSyncBadge(false, 'غير متصل بالسيرفر');
+      }
+    }
+
+    async function deleteMessagesFromCloud(mode) {
+      if (CLOUD_CHAT_CONFIG.provider !== 'firebase' || !dbBaseUrl()) return;
+      try {
+        if (mode === 'all') {
+          await fetch(roomUrl('messages'), { method: 'DELETE' });
+        } else if (mode === 'owner') {
+          const remaining = {};
+          state.messages.forEach((m) => { remaining[m.id] = m; });
+          await fetch(roomUrl('messages'), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(remaining)
+          });
+        }
+      } catch (e) {}
+    }
+
+    let lastTelemetryPush = 0;
+    async function syncTelemetryToCloud(force = false) {
+      if (CLOUD_CHAT_CONFIG.provider !== 'firebase' || !dbBaseUrl()) return;
+      const now = Date.now();
+      if (!force && now - lastTelemetryPush < 5000) return;
+      lastTelemetryPush = now;
+      try {
+        const payload = {
+          totalSeconds: state.totalSeconds,
+          sectionSeconds: state.sectionSeconds,
+          lastSeen: state.lastSeen,
+          maxScrollPct: state.maxScrollPct,
+          visits: state.visits.slice(0, 40),
+          loginAttempts: state.loginAttempts.slice(0, 40),
+          updatedAt: now
+        };
+        const res = await fetch(roomUrl('telemetry'), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        setSyncBadge(res.ok, res.ok ? 'Firebase لحظي ⚡' : 'خطأ اتصال');
+      } catch (e) {}
+    }
+
+    function mergeMessages(cloudMap) {
+      if (!cloudMap || typeof cloudMap !== 'object') return false;
+      const byId = new Map();
+      state.messages.forEach((m) => byId.set(m.id, m));
+      let changed = false;
+      Object.values(cloudMap).forEach((m) => {
+        if (!m || !m.id) return;
+        const prev = byId.get(m.id);
+        if (!prev || prev.status !== m.status) changed = true;
+        byId.set(m.id, { ...prev, ...m });
+      });
+      const merged = Array.from(byId.values()).sort((a, b) => {
+        const ta = Number((a.id || '').split('-')[1]) || 0;
+        const tb = Number((b.id || '').split('-')[1]) || 0;
+        return ta - tb;
+      });
+      if (merged.length !== state.messages.length) changed = true;
+      if (changed) {
+        state.messages = merged;
+        saveLocal();
+      }
+      return changed;
+    }
+
+    async function pullCloudData() {
+      if (CLOUD_CHAT_CONFIG.provider !== 'firebase' || !dbBaseUrl()) return;
+      try {
+        const [msgRes, telRes] = await Promise.all([
+          fetch(roomUrl('messages')),
+          fetch(roomUrl('telemetry'))
+        ]);
+        if (!msgRes.ok) {
+          setSyncBadge(false, 'تحقق من Rules');
+          return;
+        }
+        setSyncBadge(true, 'Firebase لحظي ⚡');
+        const msgData = await msgRes.json();
+        const msgChanged = mergeMessages(msgData);
+
+        let telChanged = false;
+        if (telRes.ok) {
+          const tel = await telRes.json();
+          if (tel && typeof tel === 'object') {
+            if (!isKenzySession) {
+              if (typeof tel.totalSeconds === 'number') state.totalSeconds = Math.max(state.totalSeconds, tel.totalSeconds);
+              if (tel.sectionSeconds) state.sectionSeconds = { ...state.sectionSeconds, ...tel.sectionSeconds };
+              if (tel.lastSeen) state.lastSeen = tel.lastSeen;
+              if (typeof tel.maxScrollPct === 'number') state.maxScrollPct = Math.max(state.maxScrollPct || 0, tel.maxScrollPct);
+              if (Array.isArray(tel.visits) && tel.visits.length) state.visits = tel.visits;
+              if (Array.isArray(tel.loginAttempts) && tel.loginAttempts.length) state.loginAttempts = tel.loginAttempts;
+              telChanged = true;
+              saveLocal();
+            }
+          }
+        }
+
+        if (msgChanged || telChanged) {
+          renderChats();
+          if (ownerView.classList.contains('active')) renderOwnerDashboard();
+        }
+      } catch (e) {
+        setSyncBadge(false, 'غير متصل بالسيرفر');
+      }
+    }
+
     const gateScreen = document.getElementById('gate-screen');
     const envScreen = document.getElementById('envelope-screen');
     const mainView = document.getElementById('main-view');
@@ -1384,12 +892,12 @@
         isKenzySession = false;
         gateMsg.textContent = '';
         passInput.value = '';
-
         gateScreen.classList.add('hidden');
         envScreen.classList.add('hidden');
         mainView.classList.remove('active');
         secretView.classList.remove('active');
         ownerView.classList.add('active');
+        pullCloudData();
         renderOwnerDashboard();
         return;
       }
@@ -1401,6 +909,7 @@
           meta: new Date().toLocaleString('ar-EG') + ' • ' + (navigator.platform || 'Mobile')
         });
         saveLocal();
+        syncTelemetryToCloud(true);
         passInput.focus();
         return;
       }
@@ -1413,7 +922,6 @@
       if (e.key === 'Enter') document.getElementById('unlock-btn').click();
     });
 
-    let currentVisitIndex = -1;
     function getDeviceLabel() {
       const ua = navigator.userAgent || '';
       const device = /iPhone/i.test(ua) ? 'iPhone'
@@ -1437,6 +945,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       burstFX(45);
       renderChats();
+      pullCloudData();
       if (isKenzySession) {
         const nowTs = Date.now();
         const nowStr = new Date(nowTs).toLocaleString('ar-EG');
@@ -1444,6 +953,7 @@
         currentVisitIndex = 0;
         state.lastSeen = nowStr;
         saveLocal();
+        syncTelemetryToCloud(true);
       }
     }
     document.getElementById('open-env-visual').addEventListener('click', openGiftsMain);
@@ -1460,7 +970,6 @@
       mainView.classList.add('active');
     });
 
-    /* Time & Section Tracking */
     let activeSection = 'العدادات';
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entries) => {
@@ -1473,14 +982,13 @@
       document.querySelectorAll('[data-track-section]').forEach((el) => obs.observe(el));
     }
 
-    let isKenzySession = false;
-
     window.addEventListener('scroll', () => {
       if (!isKenzySession || ownerView.classList.contains('active') || !mainView.classList.contains('active')) return;
       const pct = Math.min(100, Math.round((window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight)) * 100));
       if (!isNaN(pct) && pct > (state.maxScrollPct || 0)) {
         state.maxScrollPct = pct;
         saveLocal();
+        syncTelemetryToCloud(false);
       }
     }, { passive: true });
 
@@ -1501,31 +1009,17 @@
         state.visits[currentVisitIndex].durationSec = (state.visits[currentVisitIndex].durationSec || 0) + deltaSec;
       }
       saveLocal();
+      syncTelemetryToCloud(false);
     }
 
     setInterval(flushElapsedTime, 1000);
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        flushElapsedTime();
-      } else {
-        lastTickTs = Date.now();
-      }
+      if (document.hidden) flushElapsedTime();
+      else { lastTickTs = Date.now(); pullCloudData(); startRealtimeMessagesStream(); }
     });
-    window.addEventListener('pagehide', flushElapsedTime);
+    window.addEventListener('pagehide', () => { flushElapsedTime(); syncTelemetryToCloud(true); });
 
-    /* Realtime Cloud Config (Supabase / Firebase Ready + BroadcastChannel + RLS-ready Auth) */
-    const CLOUD_CHAT_CONFIG = {
-      provider: 'local', // 'supabase' | 'firebase' | 'local'
-      roomId: 'kenzy-only-room-2027',
-      supabase: { url: '', anonKey: '', table: 'messages', bucket: 'chat-media' },
-      firebase: { databaseURL: '', apiKey: '' }
-    };
-
-    const chatChannel = ('BroadcastChannel' in window)
-      ? new BroadcastChannel('kenzy_2027_realtime_chat')
-      : null;
-
-    let chatSession = { email: '', role: 'guest', authenticated: false };
+    const chatChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('kenzy_2027_realtime_chat') : null;
 
     function receiptLabel(status) {
       if (status === 'read') return '<span class="receipt-tag receipt-read">✓✓ تمت القراءة</span>';
@@ -1535,24 +1029,20 @@
 
     function markMessagesDeliveredAndRead(viewerRole) {
       let changed = false;
-      const targetStatus = viewerRole === 'owner' ? 'read' : 'delivered';
+      const updatedMsgs = [];
       state.messages.forEach((m) => {
         if (viewerRole === 'owner' && m.sender === 'kenzy' && m.status !== 'read') {
-          m.status = 'read';
-          changed = true;
+          m.status = 'read'; changed = true; updatedMsgs.push(m);
         } else if (viewerRole === 'kenzy' && m.sender === 'owner' && m.status !== 'read') {
-          m.status = 'read';
-          changed = true;
+          m.status = 'read'; changed = true; updatedMsgs.push(m);
         } else if (!m.status) {
-          m.status = targetStatus;
-          changed = true;
+          m.status = viewerRole === 'owner' ? 'read' : 'delivered'; changed = true; updatedMsgs.push(m);
         }
       });
       if (changed) {
         saveLocal();
-        if (chatChannel) {
-          chatChannel.postMessage({ type: 'receipt_sync', messages: state.messages });
-        }
+        if (chatChannel) chatChannel.postMessage({ type: 'receipt_sync', messages: state.messages });
+        updatedMsgs.forEach((m) => pushMessageToCloud(m));
       }
     }
 
@@ -1564,13 +1054,9 @@
         const div = document.createElement('div');
         div.className = `chat-msg ${m.sender === 'owner' ? 'owner' : 'kenzy'}`;
         let bodyHtml = '';
-        if (m.type === 'sticker') {
-          bodyHtml = `<span class="chat-sticker-view">${escapeHtml(m.sticker || m.text || '❤️')}</span>`;
-        } else if (m.type === 'image' && m.imageData) {
-          bodyHtml = `${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}<img class="chat-img-preview" src="${escapeHtml(m.imageData)}" alt="صورة في الشات" />`;
-        } else {
-          bodyHtml = escapeHtml(m.text || '');
-        }
+        if (m.type === 'sticker') bodyHtml = `<span class="chat-sticker-view">${escapeHtml(m.sticker || m.text || '❤️')}</span>`;
+        else if (m.type === 'image' && m.imageData) bodyHtml = `${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}<img class="chat-img-preview" src="${escapeHtml(m.imageData)}" alt="صورة في الشات" />`;
+        else bodyHtml = escapeHtml(m.text || '');
         const statusText = m.sender === 'owner' ? receiptLabel(m.status || 'sent') : '';
         div.innerHTML = `${bodyHtml}<span class="chat-meta">${m.sender === 'owner' ? 'حبيبك' : 'حبيبتي'} • ${escapeHtml(m.ts || '')}${statusText}</span>`;
         el.appendChild(div);
@@ -1583,46 +1069,6 @@
       markMessagesDeliveredAndRead(viewerRole);
       renderChatList('chat-log');
       renderChatList('owner-chat-log');
-      const badge = document.getElementById('chat-sync-status');
-      if (badge) {
-        badge.textContent = CLOUD_CHAT_CONFIG.provider === 'supabase'
-          ? 'Supabase Realtime'
-          : CLOUD_CHAT_CONFIG.provider === 'firebase'
-            ? 'Firebase Realtime'
-            : 'مباشر (Realtime)';
-      }
-    }
-
-    async function pushMessageToCloud(msg) {
-      if (CLOUD_CHAT_CONFIG.provider === 'supabase' && CLOUD_CHAT_CONFIG.supabase.url && CLOUD_CHAT_CONFIG.supabase.anonKey) {
-        try {
-          await fetch(`${CLOUD_CHAT_CONFIG.supabase.url}/rest/v1/${CLOUD_CHAT_CONFIG.supabase.table}`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'apikey': CLOUD_CHAT_CONFIG.supabase.anonKey,
-              'Authorization': `Bearer ${CLOUD_CHAT_CONFIG.supabase.anonKey}`,
-              'Prefer': 'return=minimal'
-            },
-            body: JSON.stringify({
-              room_id: CLOUD_CHAT_CONFIG.roomId,
-              sender: msg.sender,
-              msg_type: msg.type || 'text',
-              content: msg.text || '',
-              media_url: msg.type === 'image' ? msg.imageData : (msg.sticker || null),
-              status: msg.status || 'sent'
-            })
-          });
-        } catch (e) {}
-      } else if (CLOUD_CHAT_CONFIG.provider === 'firebase' && CLOUD_CHAT_CONFIG.firebase.databaseURL) {
-        try {
-          await fetch(`${CLOUD_CHAT_CONFIG.firebase.databaseURL}/rooms/${CLOUD_CHAT_CONFIG.roomId}/messages/${msg.id}.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(msg)
-          });
-        } catch (e) {}
-      }
     }
 
     function addMessage(sender, text, extra = {}) {
@@ -1631,22 +1077,16 @@
       if (type === 'text' && !clean) return;
       const msg = {
         id: `${sender}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        sender,
-        type,
-        text: clean,
-        sticker: extra.sticker || '',
-        imageData: extra.imageData || '',
-        status: 'sent',
-        ts: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+        sender, type, text: clean, sticker: extra.sticker || '', imageData: extra.imageData || '',
+        status: 'sent', ts: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
       };
       state.messages.push(msg);
       state.lastSeen = new Date().toLocaleString('ar-EG');
       saveLocal();
       renderChats();
-      if (chatChannel) {
-        chatChannel.postMessage({ type: 'new_message', message: msg });
-      }
+      if (chatChannel) chatChannel.postMessage({ type: 'new_message', message: msg });
       pushMessageToCloud(msg);
+      syncTelemetryToCloud(true);
       if (ownerView.classList.contains('active')) renderOwnerDashboard();
     }
 
@@ -1654,8 +1094,7 @@
       chatChannel.onmessage = (ev) => {
         const data = ev.data || {};
         if (data.type === 'new_message' && data.message) {
-          const exists = state.messages.some((m) => m.id === data.message.id);
-          if (!exists) {
+          if (!state.messages.some((m) => m.id === data.message.id)) {
             data.message.status = 'delivered';
             state.messages.push(data.message);
             saveLocal();
@@ -1671,10 +1110,7 @@
       };
     }
 
-    document.getElementById('toggle-sticker-btn').addEventListener('click', () => {
-      document.getElementById('sticker-tray').classList.toggle('open');
-    });
-
+    document.getElementById('toggle-sticker-btn').addEventListener('click', () => document.getElementById('sticker-tray').classList.toggle('open'));
     document.querySelectorAll('.sticker-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const sender = ownerView.classList.contains('active') ? 'owner' : 'kenzy';
@@ -1683,33 +1119,11 @@
       });
     });
 
-    async function shareImageFile(file) {
-      if (!file) return;
-      if (navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: 'عالم كنزي 2027' });
-          return;
-        } catch (err) {}
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        const dataUrl = String(reader.result || '');
-        const a = document.createElement('a');
-        a.href = dataUrl;
-        a.download = file.name || 'kenzy-photo.png';
-        a.click();
-      };
-      reader.readAsDataURL(file);
-    }
-
     document.getElementById('chat-image-input').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        const sender = ownerView.classList.contains('active') ? 'owner' : 'kenzy';
-        addMessage(sender, '', { type: 'image', imageData: String(reader.result || '') });
-      };
+      reader.onload = () => addMessage(ownerView.classList.contains('active') ? 'owner' : 'kenzy', '', { type: 'image', imageData: String(reader.result || '') });
       reader.readAsDataURL(file);
       e.target.value = '';
     });
@@ -1718,9 +1132,7 @@
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        addMessage('owner', '', { type: 'image', imageData: String(reader.result || '') });
-      };
+      reader.onload = () => addMessage('owner', '', { type: 'image', imageData: String(reader.result || '') });
       reader.readAsDataURL(file);
       e.target.value = '';
     });
@@ -1739,7 +1151,6 @@
       inp.value = '';
     });
 
-    /* Owner Dashboard Tabs & Render */
     function setOwnerTab(tab) {
       activeOwnerTab = tab;
       document.querySelectorAll('.owner-stat').forEach((card) => {
@@ -1754,10 +1165,7 @@
     }
 
     document.querySelectorAll('.owner-stat').forEach((card) => {
-      card.addEventListener('click', () => {
-        setOwnerTab(card.getAttribute('data-otab') || 'visits');
-        renderOwnerDashboard();
-      });
+      card.addEventListener('click', () => { setOwnerTab(card.getAttribute('data-otab') || 'visits'); renderOwnerDashboard(); });
     });
 
     function renderOwnerDashboard() {
@@ -1799,7 +1207,6 @@
       }
 
       const pct = isKenzySession ? Math.max(state.maxScrollPct || 0, Math.min(100, Math.round((window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight)) * 100))) : (state.maxScrollPct || 0);
-      if (isKenzySession) { state.maxScrollPct = pct; saveLocal(); }
       const pctEl = document.getElementById('scroll-pct-val');
       if (pctEl) pctEl.textContent = (isNaN(pct) ? 0 : pct) + '%';
 
@@ -1817,49 +1224,31 @@
     }
 
     document.getElementById('owner-back-btn').addEventListener('click', () => {
-      isKenzySession = false;
-      ownerView.classList.remove('active');
-      mainView.classList.add('active');
-      renderChats();
+      isKenzySession = false; ownerView.classList.remove('active'); mainView.classList.add('active'); renderChats();
     });
 
-    const clearVisitsFn = () => { state.visits = []; saveLocal(); renderOwnerDashboard(); };
+    const clearVisitsFn = () => { state.visits = []; saveLocal(); syncTelemetryToCloud(true); renderOwnerDashboard(); };
     document.getElementById('clear-visits-btn').addEventListener('click', clearVisitsFn);
     document.getElementById('clear-visits-btn-2').addEventListener('click', clearVisitsFn);
-    document.getElementById('clear-chat-btn').addEventListener('click', () => { state.messages = []; saveLocal(); renderOwnerDashboard(); });
-    document.getElementById('clear-sent-btn').addEventListener('click', () => { state.messages = state.messages.filter((m) => m.sender !== 'owner'); saveLocal(); renderOwnerDashboard(); });
-    document.getElementById('clear-answers-btn').addEventListener('click', () => {
-      savedWishes = {};
-      localStorage.removeItem('kenzy_2027_v12_standalone_wishes');
-      renderOwnerDashboard();
-    });
+    document.getElementById('clear-chat-btn').addEventListener('click', () => { state.messages = []; saveLocal(); deleteMessagesFromCloud('all'); renderOwnerDashboard(); });
+    document.getElementById('clear-sent-btn').addEventListener('click', () => { state.messages = state.messages.filter((m) => m.sender !== 'owner'); saveLocal(); deleteMessagesFromCloud('owner'); renderOwnerDashboard(); });
+    document.getElementById('clear-answers-btn').addEventListener('click', () => { savedWishes = {}; localStorage.removeItem('kenzy_2027_v12_standalone_wishes'); renderOwnerDashboard(); });
     document.getElementById('owner-reset-btn').addEventListener('click', () => {
-      state = defaultState();
-      state.loginAttempts = [];
-      state.maxScrollPct = 0;
-      savedWishes = {};
-      localStorage.removeItem('kenzy_2027_v12_standalone_wishes');
-      saveLocal();
-      renderOwnerDashboard();
+      state = defaultState(); state.loginAttempts = []; state.maxScrollPct = 0; savedWishes = {};
+      localStorage.removeItem('kenzy_2027_v12_standalone_wishes'); saveLocal(); deleteMessagesFromCloud('all'); syncTelemetryToCloud(true); renderOwnerDashboard();
     });
 
-    /* Live Counters */
     const dChat = new Date('2025-09-10T00:00:00').getTime();
     const dLove = new Date('2025-12-14T00:00:00').getTime();
     const d2027 = new Date('2027-01-01T00:00:00').getTime();
     const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
-
     function setCounter(prefix, diff, padDays = false) {
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff / 3600000) % 24);
-      const m = Math.floor((diff / 60000) % 60);
-      const s = Math.floor((diff / 1000) % 60);
+      const d = Math.floor(diff / 86400000), h = Math.floor((diff / 3600000) % 24), m = Math.floor((diff / 60000) % 60), s = Math.floor((diff / 1000) % 60);
       document.getElementById(`${prefix}-d`).textContent = padDays ? pad(d) : d;
       document.getElementById(`${prefix}-h`).textContent = pad(h);
       document.getElementById(`${prefix}-m`).textContent = pad(m);
       document.getElementById(`${prefix}-s`).textContent = pad(s);
     }
-
     function tickCounters() {
       const now = Date.now();
       setCounter('c1', Math.max(0, now - dChat), false);
@@ -1871,7 +1260,6 @@
     setInterval(tickCounters, 1000);
     document.getElementById('instant-celebrate-btn').addEventListener('click', () => burstFX(70));
 
-    /* 12 Reasons */
     const reasons = [
       { icon: '🤍', txt: 'عشان قلبك أطيب وأصفى قلب شوفته في حياتي كلها يا كوكي.' },
       { icon: '😄', txt: 'عشان ضحكتك وهزارك بيخلوني أنسى أي تعب أو ضغط في ثانية.' },
@@ -1888,14 +1276,11 @@
     ];
     const reasonsGrid = document.getElementById('reasons-grid');
     reasons.forEach((r, i) => {
-      const card = document.createElement('div');
-      card.className = 'flip-card';
+      const card = document.createElement('div'); card.className = 'flip-card';
       card.innerHTML = `<div class="flip-inner"><div class="flip-front"><small style="color:#9A7219;font-weight:800;">سبب ${i + 1}</small><div style="font-size:1.5rem;margin:4px 0;">${r.icon}</div><small style="color:var(--burgundy);font-weight:700;">اضغطي هنا</small></div><div class="flip-back">${r.txt}</div></div>`;
-      card.addEventListener('click', () => card.classList.toggle('flipped'));
-      reasonsGrid.appendChild(card);
+      card.addEventListener('click', () => card.classList.toggle('flipped')); reasonsGrid.appendChild(card);
     });
 
-    /* Open When 6 Envelopes */
     const openWhenData = [
       { emoji: '🥺', title: 'لما تكوني مضايقة', body: 'يا كوكي، أول حاجة خدي نفس عميق وافتكري إن مفيش حاجة في الدنيا تستاهل تزعل القمر ده. لو يومك وحش أو في حاجة مضايقاكي، ابعتيلي فوراً.. أنا هنا عشان أسمعك وأهون عليكِ وأضحكك لحد ما ترجعي أحسن. بحبك دايماً في زعلك قبل فرحك 🤍' },
       { emoji: '💭', title: 'لما توحشيني', body: 'لو فاتح الرسالة دي عشان وحشتك، فاعرفي إنك إنتِ كمان واحشاني أكتر مما تتخيلي! كل ثانية بتعدي وإحنا مش بنتكلم بفكر فيكِ، ومستني بس اللحظة اللي شاشة الموبايل تنور فيها باسمك. يلا ابعتيلي رسالة دلوقتي ✨' },
@@ -1907,21 +1292,17 @@
     const modalBg = document.getElementById('modal-bg');
     const owGrid = document.getElementById('openwhen-grid');
     openWhenData.forEach((item) => {
-      const card = document.createElement('div');
-      card.className = 'env-card';
+      const card = document.createElement('div'); card.className = 'env-card';
       card.innerHTML = `<div style="font-size:1.7rem;">${item.emoji}</div><div style="font-size:0.86rem;font-weight:800;color:var(--burgundy);margin-top:4px;">${item.title}</div>`;
       card.addEventListener('click', () => {
-        document.getElementById('m-emoji').textContent = item.emoji;
-        document.getElementById('m-title').textContent = item.title;
-        document.getElementById('m-body').textContent = item.body;
-        modalBg.classList.add('open');
+        document.getElementById('m-emoji').textContent = item.emoji; document.getElementById('m-title').textContent = item.title;
+        document.getElementById('m-body').textContent = item.body; modalBg.classList.add('open');
       });
       owGrid.appendChild(card);
     });
     document.getElementById('m-close').addEventListener('click', () => modalBg.classList.remove('open'));
     modalBg.addEventListener('click', (e) => { if (e.target === modalBg) modalBg.classList.remove('open'); });
 
-    /* 10 Promises */
     const promises = [
       ['هفضل سندك دايماً', 'في كل موقف صعب أو حلو هتلاقيني في ضهرك ومش بسيبك لوحدك.'],
       ['أسمعك بكل تركيز وحب', 'حتى لو بتحكيلي تفاصيل يومك العادية، بالنسبة ليا هي أهم حاجة في الدنيا.'],
@@ -1936,13 +1317,11 @@
     ];
     const pStack = document.getElementById('promises-stack');
     promises.forEach(([t, d], i) => {
-      const el = document.createElement('div');
-      el.className = 'promise-card';
+      const el = document.createElement('div'); el.className = 'promise-card';
       el.innerHTML = `<div class="p-num">${i + 1}</div><div><div style="font-weight:800;font-size:0.9rem;color:var(--burgundy);">${t}</div><div style="font-size:0.82rem;color:var(--ink-muted);">${d}</div></div>`;
       pStack.appendChild(el);
     });
 
-    /* 30-Message Heart Generator */
     const loveMsgs = [
       'بحبك يا كوكي أكتر مما تتخيلي ❤️', 'إنتِ أحلى رسالة بتوصلني كل يوم ✨', 'يوم 10/9/2025 كان بداية أجمل صدفة في عمري',
       'يوم 14/12/2025 يوم ما قلبي لقى بيته الحقيقي', 'ضحكتك بتصلح أي يوم وحش في ثانية 🌸', 'ربنا يخليكِ ليا ومايحرمنيش منك أبداً',
@@ -1958,12 +1337,9 @@
     let lClicks = 0;
     document.getElementById('love-heart-btn').addEventListener('click', () => {
       document.getElementById('gen-msg').textContent = loveMsgs[lClicks % loveMsgs.length];
-      lClicks++;
-      document.getElementById('love-count').textContent = lClicks;
-      burstFX(20);
+      lClicks++; document.getElementById('love-count').textContent = lClicks; burstFX(20);
     });
 
-    /* Persistent 2027 Wishes */
     const wishes = [
       'نحتفل بأول يوم في 2027 وإحنا مع بعض 🎉', 'نتكلم أكتر ونخلق ذكريات جديدة متنسيش',
       'نحقق كل أحلامنا وأهدافنا في السنة الجديدة', 'نفضل سند لبعض في كل خطوة وكل قرار',
@@ -1973,76 +1349,120 @@
     const wStack = document.getElementById('wishes-stack');
     wishes.forEach((txt, i) => {
       const done = !!savedWishes[i];
-      const item = document.createElement('div');
-      item.className = `wish-item ${done ? 'done' : ''}`;
+      const item = document.createElement('div'); item.className = `wish-item ${done ? 'done' : ''}`;
       item.innerHTML = `<div class="wish-check">${done ? '♥' : ''}</div><div style="font-size:0.88rem;font-weight:700;color:var(--burgundy);">${txt}</div>`;
       item.addEventListener('click', () => {
-        item.classList.toggle('done');
-        const isDone = item.classList.contains('done');
-        item.querySelector('.wish-check').textContent = isDone ? '♥' : '';
-        savedWishes[i] = isDone;
+        item.classList.toggle('done'); const isDone = item.classList.contains('done');
+        item.querySelector('.wish-check').textContent = isDone ? '♥' : ''; savedWishes[i] = isDone;
         if (isDone) burstFX(14);
         try { localStorage.setItem('kenzy_2027_v12_standalone_wishes', JSON.stringify(savedWishes)); } catch (e) {}
       });
       wStack.appendChild(item);
     });
 
-    /* Final Seal & Celebration */
-    document.getElementById('final-seal-btn').addEventListener('click', () => {
-      document.getElementById('final-letter-wrap').classList.add('open');
-      burstFX(55);
-    });
-    document.getElementById('final-celebrate-btn').addEventListener('click', () => {
-      for (let i = 0; i < 4; i++) setTimeout(() => burstFX(55), i * 240);
-    });
+    document.getElementById('final-seal-btn').addEventListener('click', () => { document.getElementById('final-letter-wrap').classList.add('open'); burstFX(55); });
+    document.getElementById('final-celebrate-btn').addEventListener('click', () => { for (let i = 0; i < 4; i++) setTimeout(() => burstFX(55), i * 240); });
 
-    /* Canvas Fireworks */
-    const fxCanvas = document.getElementById('fx-canvas');
-    const fCtx = fxCanvas.getContext('2d');
-    let fW = 0, fH = 0;
+    const fxCanvas = document.getElementById('fx-canvas'); const fCtx = fxCanvas.getContext('2d'); let fW = 0, fH = 0;
     function resizeFx() { fW = fxCanvas.width = window.innerWidth; fH = fxCanvas.height = window.innerHeight; }
-    resizeFx();
-    window.addEventListener('resize', resizeFx);
-    const particles = [];
-    const fxColors = ['#D4AF37', '#F3DF9A', '#8C1D33', '#FBF4F0', '#E88D9E'];
+    resizeFx(); window.addEventListener('resize', resizeFx);
+    const particles = []; const fxColors = ['#D4AF37', '#F3DF9A', '#8C1D33', '#FBF4F0', '#E88D9E'];
     function burstFX(count = 45) {
       for (let i = 0; i < count; i++) {
         particles.push({
-          x: fW * (0.2 + Math.random() * 0.6),
-          y: fH * (0.25 + Math.random() * 0.35),
-          vx: (Math.random() - 0.5) * 7.5,
-          vy: -(Math.random() * 6.5 + 2.5),
-          size: Math.random() * 6 + 4,
-          rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.14,
-          alpha: 1,
-          decay: 0.01 + Math.random() * 0.008,
-          color: fxColors[Math.floor(Math.random() * fxColors.length)]
+          x: fW * (0.2 + Math.random() * 0.6), y: fH * (0.25 + Math.random() * 0.35),
+          vx: (Math.random() - 0.5) * 7.5, vy: -(Math.random() * 6.5 + 2.5),
+          size: Math.random() * 6 + 4, rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.14,
+          alpha: 1, decay: 0.01 + Math.random() * 0.008, color: fxColors[Math.floor(Math.random() * fxColors.length)]
         });
       }
     }
     (function loopFx() {
       fCtx.clearRect(0, 0, fW, fH);
       for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.rot += p.vRot; p.alpha -= p.decay;
+        const p = particles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.rot += p.vRot; p.alpha -= p.decay;
         if (p.alpha <= 0) { particles.splice(i, 1); continue; }
-        fCtx.save();
-        fCtx.translate(p.x, p.y); fCtx.rotate(p.rot); fCtx.globalAlpha = p.alpha;
-        fCtx.fillStyle = p.color; fCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-        fCtx.restore();
+        fCtx.save(); fCtx.translate(p.x, p.y); fCtx.rotate(p.rot); fCtx.globalAlpha = p.alpha;
+        fCtx.fillStyle = p.color; fCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6); fCtx.restore();
       }
       requestAnimationFrame(loopFx);
     })();
 
     document.querySelectorAll('.star-btn').forEach((button) => {
-      button.addEventListener('click', () => {
-        document.getElementById('star-result').textContent = button.dataset.wish;
-        burstFX(18);
-      });
+      button.addEventListener('click', () => { document.getElementById('star-result').textContent = button.dataset.wish; burstFX(18); });
     });
 
+    let chatStream = null;
+    let streamRetryTimer = null;
+
+    function startRealtimeMessagesStream() {
+      if (CLOUD_CHAT_CONFIG.provider !== 'firebase' || !dbBaseUrl()) return;
+      if (!('EventSource' in window)) {
+        setInterval(pullCloudData, 1500);
+        return;
+      }
+
+      if (chatStream) {
+        chatStream.close();
+        chatStream = null;
+      }
+
+      const streamUrl = roomUrl('messages');
+      chatStream = new EventSource(streamUrl);
+
+      const handleStreamEvent = async (ev) => {
+        try {
+          const payload = JSON.parse(ev.data || '{}');
+          const data = payload.data;
+          if (!data) return;
+
+          if (payload.path === '/') {
+            if (data && typeof data === 'object') {
+              mergeMessages(data);
+              renderChats();
+              if (ownerView.classList.contains('active')) renderOwnerDashboard();
+            }
+            return;
+          }
+
+          const cleanPath = String(payload.path || '').replace(/^\/+|\/+$/g, '');
+          const parts = cleanPath.split('/').filter(Boolean);
+
+          if (parts.length === 1 && data && typeof data === 'object') {
+            mergeMessages({ [parts[0]]: data });
+            renderChats();
+            if (ownerView.classList.contains('active')) renderOwnerDashboard();
+          } else if (parts.length >= 2) {
+            await pullCloudData();
+          }
+        } catch (e) {}
+      };
+
+      chatStream.addEventListener('put', handleStreamEvent);
+      chatStream.addEventListener('patch', handleStreamEvent);
+
+      chatStream.addEventListener('open', () => {
+        setSyncBadge(true, 'Firebase لحظي ⚡');
+      });
+
+      chatStream.addEventListener('error', () => {
+        setSyncBadge(false, 'إعادة اتصال...');
+        if (chatStream) {
+          chatStream.close();
+          chatStream = null;
+        }
+        clearTimeout(streamRetryTimer);
+        streamRetryTimer = setTimeout(startRealtimeMessagesStream, 2000);
+      });
+    }
+
     renderChats();
+    pullCloudData();
+    startRealtimeMessagesStream();
+    setInterval(() => {
+      if (document.hidden) return;
+      pullCloudData();
+    }, 15000);
   </script>
 </body>
 </html>
